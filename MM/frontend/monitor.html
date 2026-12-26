@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Live Monitor — MM</title>
+<meta name="description" content="Machine Monitor: a multi-sensor ESP32 safety prototype that scores machine health from heat, vibration and gas readings.">
+<link rel="icon" href="dist/img/mm-mark.png">
+<style>
+:root{color-scheme:dark;--bg:#171a26;--card:#202536;--line:#343c56;--ink:#eef2f7;--mute:#aab6c8;--cyan:#19e3ff;--state:#46506b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'DM Sans',system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:14px max(20px,calc((100% - 1100px)/2));border-bottom:1px solid var(--line)}
+header strong{margin-right:auto;font-size:18px}header img{width:34px;vertical-align:middle;margin-right:10px}a{color:var(--cyan)}header a{text-decoration:none;font-weight:700}
+main{max-width:1140px;margin:auto;padding:20px 20px 100px}h1{margin:8px 0 18px;font-size:32px}h2{font-size:18px;margin:0 0 12px}
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));margin-bottom:16px}.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.status{border-top:6px solid var(--state)}
+.led{display:inline-block;width:30px;height:30px;border-radius:50%;margin-right:12px;opacity:.18}.on{opacity:1;box-shadow:0 0 18px currentColor}.blink{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:.25}}
+#score{font-size:76px;font-weight:800;line-height:1.1;color:var(--state);font-variant-numeric:tabular-nums}#level{font-size:20px}
+main :is(input,select,button){font:inherit;padding:9px 12px;border-radius:8px;border:1px solid #56617f;background:var(--bg);color:inherit}select{max-width:100%}
+label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}main input{width:120px}
+main button{cursor:pointer;font-weight:700;margin:8px 6px 0 0}main button:first-of-type{background:var(--cyan);border-color:var(--cyan);color:var(--bg)}main button:disabled,main input:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#heat{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;color:var(--mute)}#heat div{padding:18px;text-align:center;border-radius:8px;color:#fff}
+canvas{width:100%;height:120px;border-bottom:1px solid var(--line)}img{max-width:100%;border-radius:10px;background:#fff}
+table{width:100%;border-collapse:collapse}td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{color:var(--mute)}li{margin-bottom:4px}
+@media(prefers-reduced-motion:reduce){.blink{animation:none}}
+</style></head><body><header><strong><img src="dist/img/mm-mark.png" alt="">Machine Monitor</strong><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a></header>
+<main><h1>Live Monitor</h1>
+<div class="g"><div class="c status" id="card"><h2>Machine status</h2><select id="profile"><option value="ga37">Atlas Copco GA 37 (flexible base)</option><option value="ga37r">Atlas Copco GA 37 (rigid base)</option><option value="generic">Generic</option></select>
+<p id="src" role="status">Manual mode: ESP32 not connected</p><div><span class="led" style="color:#2f8bff;background:#2f8bff"></span><span class="led" style="color:#2ee59d;background:#2ee59d"></span><span class="led" style="color:#ffd23f;background:#ffd23f"></span><span class="led" style="color:#ff4d55;background:#ff4d55"></span></div>
+<div id="score" aria-live="polite">--</div><strong id="level"></strong><ul id="why"></ul></div>
+<div class="c"><h2>Try your own readings</h2><label>Temperature °C<input id="temp" type="number" value="75"></label><label>Piezo RMS mV<input id="piezo" type="number" value="200"></label><label>Vibration mm/s<input id="vib" type="number" step="0.1" value="2"></label><label>CO ppm<input id="ppm" type="number" value="8"></label>
+<button onclick="run()">Evaluate</button> <button onclick="preset(75,200,2,8)">Normal</button> <button onclick="preset(90,650,5.5,30)">Warning</button> <button onclick="preset(108,900,8,60)">Critical</button></div></div>
+<div class="g"><div class="c"><h2>Thermal scan (pan × tilt)</h2><div id="heat">Waiting for ESP32</div></div><div class="c"><h2>Piezo FFT spectrum</h2><canvas id="fft" width="600" height="120" role="img" aria-label="Piezo FFT spectrum"></canvas><p style="color:var(--mute);margin:8px 0 0">The spectrum appears when the ESP32 sends data.</p></div></div>
+<div class="c" style="margin-bottom:14px"><h2>How one cycle works</h2><ol>
+<li><b>Gas check:</b> the MQ-9 is read first and again after every scan point. It needs a 60 s warm-up.</li>
+<li><b>Thermal scan:</b> two SG90 servos move the MLX90614 over 9 points and record the hotspot.</li>
+<li><b>Vibration:</b> the buzzer is muted, then the piezo is sampled at 4096 Hz and the MPU6050 X/Y/Z at 256 Hz.</li>
+<li><b>FFT:</b> the ESP32 extracts RMS, peak, crest factor, kurtosis, frequency peaks and band energies.</li>
+<li><b>Local safety:</b> critical limits raise the alarm even without Wi-Fi.</li>
+<li><b>Upload:</b> a JSON (device, thermal, mq9, piezo, mpu) is posted to /api/telemetry.</li>
+<li><b>Score:</b> the server compares the values with the profile limits and returns 1–100. It is rule-based, not a trained AI model. The chatbot (generative AI) explains the result.</li>
+<li><b>Feedback:</b> LCD, one of four LEDs, and the buzzer when critical.</li></ol></div>
+<div class="g"><div class="c"><h2>Atlas Copco GA 37</h2><img src="dist/img/ga37.jpg" alt="Atlas Copco GA 37+ compressor"></div>
+<div class="c"><h2>Data sheet</h2><table><tr><td>Type</td><td>Oil-injected rotary screw, single stage</td></tr><tr><td>Motor</td><td>37 kW (50 hp)</td></tr><tr><td>Flow</td><td>108 l/s at 8.5 bar (specification)<br>227.6 acfm at 125 psig (GA37-125 AP)</td></tr><tr><td>Ambient</td><td>0–46 °C</td></tr><tr><td>Noise limit</td><td>67 dB(A)</td></tr></table>
+<h2>GA 37 limits used here</h2><p>Surface: 85 °C warning, 105 °C critical, set below the 110 °C warning and 120 °C shutdown that GA-series manuals give for element outlet temperature. Check your unit’s controller. Vibration 4.5 / 7.1 mm/s (flexible) or 2.8 / 4.5 (rigid), CO 25 / 50 ppm. These are project guide values.</p></div></div>
+<div class="c"><h2>References</h2><a href="https://www.atlascopco.com/en-eg/compressors/air-compressor-maintenance-tips/air-compressor-troubleshooting-guide">Atlas Copco troubleshooting guide</a> · <a href="https://www.kaggle.com/datasets/bisheshgiri/mimii-dataset">MIMII machine sound dataset (audio, for future work)</a> · <a href="https://asq.org/quality-resources/fmea">ASQ: FMEA method</a> · <a href="https://grabcad.com/library">GrabCAD CAD library</a></div>
+</main>
+<script>
+try{sessionStorage.removeItem('mm:flow-arrival');sessionStorage.removeItem('mm:flow-title')}catch(e){}
+const $=i=>document.getElementById(i),leds=[...document.querySelectorAll('.led')];
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(r=>r.json());
+let live=false;
+function show(d){const s=d.health_score,i=s>=90?0:s>=65?1:s>=40?2:3;leds.forEach((l,n)=>l.className='led'+(n===i?' on'+(i===3?' blink':''):''));$('card').style.setProperty('--state',['#2f8bff','#2ee59d','#ffd23f','#ff4d55'][i]);$('score').textContent=s+'%';$('level').textContent=d.level+(i===3?' 🔔 buzzer on':'');
+$('why').replaceChildren(...(d.reasons.length?d.reasons:[d.message]).map(t=>Object.assign(document.createElement('li'),{textContent:t})))}
+function run(){if(live)return;const b={profile:$('profile').value};['temp','piezo','vib','ppm'].forEach(k=>b[k]=$(k).value===''?null:+$(k).value);post('/api/simulate',b).then(show).catch(()=>$('src').textContent='Start the server with start_mm.py')}
+function preset(...v){['temp','piezo','vib','ppm'].forEach((k,i)=>$(k).value=v[i]);run()}
+function draw(raw){const p=raw.thermal&&raw.thermal.points;if(p)$('heat').replaceChildren(...[...p].sort((a,b)=>a.tilt-b.tilt||a.pan-b.pan).map(x=>{const e=document.createElement('div');e.textContent=x.obj_c==null?'--':x.obj_c+'°';if(x.obj_c!=null)e.style.background='hsl('+Math.max(0,220-x.obj_c*2)+' 70% 35%)';return e}));
+const a=(((raw.piezo||{}).fft||{}).spectrum_mv)||[],c=$('fft').getContext('2d'),m=Math.max(1,...a);c.clearRect(0,0,600,120);c.fillStyle='#19e3ff';a.forEach((v,i)=>c.fillRect(i*600/a.length,120-v/m*115,3,v/m*115))}
+async function poll(){try{const r=await (await fetch('/api/latest')).json();live=r.live;document.querySelectorAll('main input,main button').forEach(e=>e.disabled=live);$('src').textContent=live?(((r.data.raw||{}).status||{}).sim_mode?'LIVE (SIMULATION) from ':'LIVE from ')+((r.data.raw||{}).device_id||'ESP32'):'Manual mode: ESP32 not connected';if(live){show(r.data);draw(r.data.raw)}}catch(e){live=false;$('src').textContent='Server unreachable. The reading shown may be old.'}}
+$('profile').onchange=()=>{post('/api/profile/'+$('profile').value);run()};
+fetch('/api/latest').then(r=>r.json()).then(r=>{$('profile').value=r.profile;run()}).catch(run);setInterval(poll,3000);
+</script><link href="dist/css/mm-chat.css" rel="stylesheet"/><script defer src="dist/js/mm-chat-config.js"></script><script defer src="dist/js/mm-chat.js"></script></body></html>

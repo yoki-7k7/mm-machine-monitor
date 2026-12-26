@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#071529" name="theme-color"/>
+<meta content="Machine Monitor" name="description"/>
+<title>Machine Monitor — Dashboard</title>
+<link href="dist/img/mm-mark.png" rel="icon" type="image/png"/>
+<link href="dist/css/mm.css" rel="stylesheet"/>
+<link href="dist/css/cinema-overrides.css" rel="stylesheet"/>
+<script defer="" src="dist/js/cinema-effects.js"></script>
+
+<link href="dist/css/theme.css" rel="stylesheet"/><script defer="" src="dist/js/interactions.js"></script>
+<script>try{if(sessionStorage.getItem('mm:flow-arrival')==='1'){document.documentElement.classList.add('mm-flow-arriving');}}catch(e){}</script>
+<link href="dist/css/mm-flow.css" rel="stylesheet"/>
+<link href="dist/css/editorial-title.css" rel="stylesheet"/>
+<script defer="" src="dist/js/flow-navigation.js"></script>
+<link href="dist/css/mm-chat.css" rel="stylesheet"/>
+<script defer="" src="dist/js/mm-chat-config.js"></script>
+<script defer="" src="dist/js/mm-chat.js"></script>
+<link href="dist/css/components.css" rel="stylesheet"/><link href="dist/css/mm-polish.css" rel="stylesheet"/></head>
+<body class="studio-page cinema-page mm-edition">
+<div aria-hidden="true" class="mm-flow-curtain" id="mmFlowCurtain"><div class="mm-flow-curtain-content"><img alt="" src="dist/img/mm-mark.png"/><span class="mm-flow-curtain-kicker">MULTI-SENSOR SAFETY SYSTEM</span><strong id="mmFlowCurtainTitle">&nbsp;</strong><span class="mm-flow-curtain-foot">DETECT EARLY. STAY SAFE.</span></div></div><script>try{var t=sessionStorage.getItem('mm:flow-title'),n=document.getElementById('mmFlowCurtainTitle');if(t&&n)n.textContent=t}catch(e){}</script>
+<div aria-hidden="true" class="cinema-scroll-progress"><span id="scrollProgressFill"></span></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="studio-shell">
+<div class="nav-backdrop" hidden="" id="navBackdrop"></div>
+<aside aria-label="Primary navigation" class="studio-sidebar" id="sidebar">
+<div class="sidebar-top"><a class="brand" href="index.html"><img alt="" height="43" src="dist/img/mm-mark.png" width="43"/><span><strong>Machine <span>Monitor</span></strong><small>MACHINE SAFETY</small></span></a><button aria-label="Close navigation" class="sidebar-close" id="closeSidebar" type="button">×</button></div>
+<div class="cinema-sidebar-team"><img alt="Machine Monitor" src="dist/img/mm-mark.png"/><div><strong>MACHINE MONITOR</strong><span>ZEYAD MOHAMMED ELSAYED</span></div></div>
+<span class="sidebar-heading">WORKSPACE</span>
+<nav aria-label="Sections" class="side-nav"><a class="side-link active" href="#overview"><span class="side-icon">⌑</span> Overview <span class="nav-active-mark"></span></a><a class="side-link" href="#sensors"><span class="side-icon">❋</span> Sensors</a><a class="side-link" href="#controller"><span class="side-icon">◈</span> Controller &amp; app</a><a class="side-link" href="#components"><span class="side-icon">◍</span> Component atlas</a><a class="side-link" href="#ga37"><span class="side-icon">◎</span> GA 37 profile</a><a class="side-link" href="#setup"><span class="side-icon">▤</span> Machine setup</a><a class="side-link" href="#methods"><span class="side-icon">⊙</span> Methods &amp; sources</a></nav>
+<div class="sidebar-bottom"><div class="sidebar-data"><span class="small-orbit">◎</span><div><strong>ESP32 • Wi-Fi</strong><small>Not connected</small></div></div><p>Simulated on Wokwi. Hardware prototype is the next stage.</p><a class="sidebar-back" href="index.html">← Back to homepage</a></div>
+</aside>
+<div class="studio-content" id="main-content">
+<header class="studio-topbar"><div class="topbar-left"><button aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation" class="menu-toggle" id="openSidebar" type="button">☰</button><a aria-label="Machine Monitor" class="mm-topbar-team-logo" href="index.html" title="Machine Monitor"><img alt="Machine Monitor" height="82" src="dist/img/mm-mark.png" width="82"/></a></div><div class="topbar-right"><span class="server-state" id="serverState" role="status"><span class="state-dot"></span> Not connected</span><a class="mm-live" href="monitor.html">Live Monitor</a><a class="topbar-home" href="index.html">Our story ↗</a><button aria-controls="cinemaMenu" aria-expanded="false" class="cinema-menu-btn studio-menu-btn" data-menu-open="" type="button">MENU <span class="menu-burger"><i></i><i></i></span></button></div></header>
+<main class="studio-main">
+<section aria-labelledby="coverTitle" class="pg-cover" id="overview">
+<div aria-hidden="true" class="pg-orbit-word">MACHINE MONITOR</div>
+<div aria-hidden="true" class="pg-cover-dots"><i></i><i></i><i></i></div>
+<div class="pg-cover-copy">
+<span class="pg-overline"><b class="pg-star">✳</b> SENSORS + AI <span class="pg-line"></span> ESP32 + SG90</span>
+<h1 class="mm-editorial-title" id="coverTitle"><span class="mm-title-line">Machine <em>Monitor</em></span><span class="mm-title-line">(MM)<span class="cover-period">.</span></span></h1>
+<p>Spot the warning signs early: see the sensors, try a GA 37 compressor profile and follow each reading to its alert.</p>
+<div class="pg-cover-buttons"><a class="pg-primary-link" href="#sensors">Explore the sensors <span>↘</span></a><a class="pg-quiet-link" href="#setup">Open machine setup <span>↗</span></a></div>
+<div class="pg-cover-count"><strong>04</strong><div>sensors<br/>1 ESP32 controller</div></div>
+</div>
+<div aria-label="Machine Monitor" class="pg-cover-art">
+<div class="pg-art-halo"></div>
+<figure class="pg-cover-frame cover-main"><img alt="Machine Monitor" loading="eager" src="dist/img/pump.jpg"/></figure>
+<figure class="pg-cover-frame cover-a"><img alt="Machine Monitor" loading="eager" src="dist/img/servo.jpg"/></figure>
+<figure class="pg-cover-frame cover-b"><img alt="Machine Monitor" loading="eager" src="dist/img/thermal.jpg"/></figure>
+</div>
+
+</section>
+<section class="studio-panel" id="impact"><div class="mm-impact"><small>THE SCALE OF THE PROBLEM · UNITED STATES</small><h2>Every 104 minutes, a worker dies from a work injury.</h2><div class="mm-stats"><div class="mm-stat"><strong>5,070</strong><span>fatal work injuries in 2024 (5,283 in 2023)</span></div><div class="mm-stat"><strong>3.3</strong><span>deaths per 100,000 full-time workers in 2024</span></div><div class="mm-stat"><strong>213</strong><span>deaths from being struck, caught or compressed by running powered equipment in 2024</span></div><div class="mm-stat"><strong>2.4M</strong><span>nonfatal injury and illness cases in private industry in 2025</span></div></div><p>Lockout/tagout (#5), powered industrial trucks (#6) and machine guarding (#10) were among OSHA’s most-cited standards in FY2024.</p><h3>The goals we work toward</h3><div class="mm-stats"><div class="mm-stat"><strong>SDG 3</strong><span>Good health and well-being: safer conditions for factory workers</span></div><div class="mm-stat"><strong>SDG 8</strong><span>Decent work and economic growth: target 8.8, safe working environments</span></div><div class="mm-stat"><strong>SDG 9</strong><span>Industry, innovation and infrastructure: affordable monitoring for existing machines</span></div></div><p><small>Sources: <a href="https://www.bls.gov/news.release/pdf/cfoi.pdf">BLS Census of Fatal Occupational Injuries 2024</a>, <a href="https://www.bls.gov/news.release/osh.nr0.htm">BLS injuries and illnesses 2025</a>, <a href="https://www.osha.gov/top10citedstandards">OSHA Top 10</a>. These figures cover all causes of work injury, not only machine faults.</small></p></div></section>
+<section aria-labelledby="introTitle" class="pg-intro" data-reveal="" id="sensors">
+<span class="pg-section-index">01 — SENSOR TO PHONE</span>
+<h2 id="introTitle">Every alert begins<br/>with <em>a reading.</em></h2>
+<p>Each sensor watches a different symptom of a fault: heat, shaking and friction.</p>
+<div class="pg-intro-badges"><span>NON-CONTACT SENSING</span><span>SENSOR TO ALERT</span></div>
+</section>
+<section aria-labelledby="coolTitle" class="pg-chapter chapter-cool">
+<div class="chapter-number">02 / SENSING</div>
+<div class="chapter-layout"><div class="chapter-story" data-reveal=""><span class="chapter-eyebrow">NON-CONTACT + STRUCTURAL</span><h2 id="coolTitle">What the<br/>sensors <em>read.</em></h2><p>Temperature and vibration are read from outside, so the machine’s internal parts stay untouched.</p><a class="chapter-cta" href="#setup">Set the limits <span>↗</span></a><div class="chapter-footnote">Limits are provisional until tested on a real machine.</div></div>
+<div class="chapter-products">
+<article class="pg-product pg-product-a" data-reveal="" data-tilt-card=""><div class="product-index">01 / TEMPERATURE</div><div class="product-photo-wrap"><div class="product-photo-sun"></div><img alt="Machine Monitor" class="product-photo" loading="lazy" src="dist/img/mlx90614.png"/><span class="product-floating-tag">I²C · 0x5A</span></div><div class="product-info"><div><h3>MLX90614</h3><p>Contactless infrared surface temperature. Current limit: 85 °C warning, 105 °C critical (GA 37).</p></div></div></article>
+<article class="pg-product pg-product-b" data-reveal="" data-tilt-card=""><div class="product-index">02 / VIBRATION</div><div class="product-photo-wrap"><div class="product-photo-sun"></div><img alt="Machine Monitor" class="product-photo" loading="lazy" src="dist/img/mpu6050.png"/><span class="product-floating-tag">I²C · 0x68</span></div><div class="product-info"><div><h3>MPU6050</h3><p>Structural vibration and movement. Current limit: 4.5 mm/s warning, 7.1 critical.</p></div></div></article>
+</div>
+</div>
+</section>
+<section aria-labelledby="warmTitle" class="pg-chapter chapter-warm" id="controller">
+<div class="chapter-number">03 / CONTROL</div>
+<div class="chapter-layout"><div class="chapter-story" data-reveal=""><span class="chapter-eyebrow">FROM READING TO ALERT</span><h2 id="warmTitle">From signal<br/>to <em>action.</em></h2><p>The ESP32 collects the readings, compares them with the limits and sends them for scoring.</p><a class="chapter-cta" href="monitor.html">See the health score <span>↗</span></a><div class="chapter-footnote">90+ blue · 65–89 green · 40–64 yellow · below 40 red with buzzer.</div></div>
+<div class="chapter-products">
+<article class="pg-product pg-product-c" data-reveal="" data-tilt-card=""><div class="product-index">03 / FRICTION</div><div class="product-photo-wrap"><div class="product-photo-sun"></div><img alt="Machine Monitor" class="product-photo" loading="lazy" src="dist/img/piezo.png"/><span class="product-floating-tag">ANALOG</span></div><div class="product-info"><div><h3>Piezoelectric</h3><p>High-frequency waves from internal friction. Current limit: 800 mV RMS.</p></div></div></article>
+<article class="pg-product pg-product-d" data-reveal="" data-tilt-card=""><div class="product-index">04 / CONTROLLER</div><div class="product-photo-wrap"><div class="product-photo-sun"></div><img alt="Machine Monitor" class="product-photo" loading="lazy" src="dist/img/esp32.png"/><span class="product-floating-tag">WI-FI</span></div><div class="product-info"><div><h3>ESP32</h3><p>Manages the system and sends status over Wi-Fi.</p></div></div></article>
+</div>
+</div>
+</section>
+<section aria-labelledby="stageTitle" class="pg-scene-stage">
+<div class="pg-scene-photo"><img alt="Machine Monitor" loading="lazy" src="dist/img/floor.jpg"/></div>
+<div class="pg-scene-overlay"></div><div class="pg-scene-content" data-reveal=""><span>04 / FROM READING TO ALERT</span><h2>The machine tells<br/><em>you early.</em><br/>The system tells<br/>you why.</h2><p>Early warnings reduce damage and keep workers safer.</p><a class="pg-primary-link" href="#setup">Set up your machine <span>↗</span></a></div>
+<a class="pg-scene-credit" href="#" target="_blank">Images are illustrative.</a>
+</section>
+<section aria-labelledby="atlasTitle" class="components-section" id="components">
+<div class="components-head" data-reveal="">
+<span class="pg-section-index">04 — THE COMPONENT ATLAS</span>
+<h2 id="atlasTitle">Every component<br/><em>inside the dashboard.</em></h2>
+<p>Explore each part and what it does.</p>
+<div class="components-badges"><span>PROTOTYPE STAGE</span><span>2-AXIS SCAN</span><span>CLICK TO OPEN DETAILS</span></div>
+</div>
+<div class="components-layout">
+<div class="components-stage">
+<div aria-label="Machine Monitor" class="components-carousel" id="partAtlasCarousel"><div class="mm-grid"><figure class="mm-fig mm-part"><img src="dist/img/esp32.png" alt="ESP32 controller" loading="lazy"><figcaption>ESP32 controller</figcaption></figure><figure class="mm-fig mm-part"><img src="dist/img/mlx90614.png" alt="MLX90614 temperature" loading="lazy"><figcaption>MLX90614 temperature</figcaption></figure><figure class="mm-fig mm-part"><img src="dist/img/mpu6050.png" alt="MPU6050 vibration" loading="lazy"><figcaption>MPU6050 vibration</figcaption></figure><figure class="mm-fig mm-part"><img src="dist/img/piezo.png" alt="Piezoelectric disc" loading="lazy"><figcaption>Piezoelectric disc</figcaption></figure><figure class="mm-fig mm-part"><img src="dist/img/mq9.png" alt="MQ-9"><figcaption>MQ-9 gas / CO</figcaption></figure><figure class="mm-fig mm-part"><img src="dist/img/sg90.png" alt="SG90 servos: 2-axis MLX90614 thermal scan" loading="lazy"><figcaption>SG90 servos: 2-axis MLX90614 thermal scan</figcaption></figure><figure class="mm-fig"><img src="dist/img/floor.jpg" alt="Factory floor" loading="lazy"><figcaption>Factory floor</figcaption></figure><figure class="mm-fig"><img src="dist/img/conveyor.jpg" alt="Roller conveyor" loading="lazy"><figcaption>Roller conveyor</figcaption></figure><figure class="mm-fig"><img src="dist/img/line.jpg" alt="Production line" loading="lazy"><figcaption>Production line</figcaption></figure><figure class="mm-fig"><img src="dist/img/refinery.jpg" alt="Process plant" loading="lazy"><figcaption>Process plant</figcaption></figure></div></div>
+</div>
+<aside aria-live="polite" class="part-detail-panel" id="partDetailPanel">
+<div class="part-detail-shell">
+<div class="part-detail-media">
+<div class="part-detail-halo"></div>
+<img src="dist/img/mlx90614.png" alt="Machine Monitor" id="partDetailImage"/>
+</div>
+<div class="part-detail-copy">
+<div class="part-detail-topline"><span id="partDetailTag">TEMPERATURE SENSOR</span><span class="part-support-badge" id="partDetailSupport">Prototype part</span></div>
+<h3 id="partDetailName">MLX90614</h3>
+<p id="partDetailSummary">Measures object temperature from −70 to 380 °C without touching it. Current alert limit: 85 °C warning, 105 °C critical (GA 37).</p>
+<div class="part-detail-facts">
+<div><span>Type</span><strong id="partDetailFamily">Contactless infrared thermometer</strong></div>
+<div><span>Interface</span><strong id="partDetailInterface">I²C / SMBus, address 0x5A</strong></div>
+<div><span>Role</span><strong id="partDetailRole">Finds overheating on the machine body</strong></div>
+<div><span>Status</span><strong id="partDetailStatus">Simulation stage</strong></div>
+</div>
+<p class="part-detail-note" id="partDetailNote">Accuracy is about ±0.5 °C near room temperature. Field of view depends on the version (about 90° for BAA, 5° for DCI).</p>
+<div class="part-detail-actions">
+<button class="btn btn-primary" id="partLinkBtn" type="button" hidden></button>
+<a class="btn btn-quiet" href="#setup">Open machine setup</a>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</section>
+<div class="mm-tool-zone"><div class="pg-studio-opening" id="decision-tools"><span>05 / THE STATUS STUDIO</span><h2>Now, let’s set up<br/>your <em>machine.</em></h2><p>Set the limits for the machine you want to watch.</p><div class="studio-opening-meta"><span>SETUP</span><span>LIMITS</span><span>RESEARCH PROTOTYPE</span></div></div><div class="notice-banner" role="note"><span class="notice-icon">i</span><p><strong>Prototype:</strong> limits are provisional until tested.</p><a href="#methods">Read methods ↗</a></div><section id="ga37" class="studio-panel mm-ga37"><div><small>REFERENCE PROFILE</small><h2>Atlas Copco GA 37</h2><p>Industrial oil-injected screw compressor, 37 kW. Choose it in the machine setup below, or try it on the <a href="monitor.html">Live Monitor</a>.</p><img src="dist/img/ga37.jpg" alt="Atlas Copco GA 37"></div><div><table><tr><th>Reading</th><th>Warning</th><th>Critical</th></tr><tr><td>Surface temperature (°C)</td><td>85</td><td>105</td></tr><tr><td>Vibration, flexible base (mm/s)</td><td>4.5</td><td>7.1</td></tr><tr><td>Vibration, rigid base (mm/s)</td><td>2.8</td><td>4.5</td></tr><tr><td>CO (ppm)</td><td>25</td><td>50</td></tr><tr><td>Piezo RMS (mV, provisional)</td><td>560</td><td>800</td></tr></table><p>High vibration with normal temperature points to a mechanical problem. High temperature with high gas points to thermal stress or burning oil.</p><p><small>Guide values, not factory settings. The controller's element outlet warning (110 °C) is measured inside the machine. ISO 10816-3 does not cover screw compressors, so its vibration zones are used for guidance only.</small></p></div></section>
+<section aria-label="Machine Monitor" class="metrics-row"><article class="metric-tile"><div><span>TEMPERATURE WARNING</span><i aria-hidden="true">☼</i></div><strong id="temperature">85</strong><small>°C · MLX90614</small></article><article class="metric-tile"><div><span>VIBRATION WARNING</span><i aria-hidden="true">☂</i></div><strong id="rainfall">4.5</strong><small>MPU6050</small></article><article class="metric-tile"><div><span>PIEZO CRITICAL</span><i aria-hidden="true">≋</i></div><strong id="et0annual">800</strong><small>mV RMS</small></article><article class="metric-tile"><div><span>HEALTH SCORE</span><i aria-hidden="true">◷</i></div><strong id="coverageDays">1–100</strong><small>returned to the ESP32</small></article></section><div class="studio-workspace" id="workspace">
+<section class="studio-panel setup-panel" id="setup"><h2>Set up your machine</h2><p>Pick a profile, then test it with sample readings. The limits come from the profile.</p>
+<form id="setupForm"><label>Machine profile<select id="profile"><option value="ga37">Atlas Copco GA 37 (flexible base)</option><option value="ga37r">Atlas Copco GA 37 (rigid base)</option><option value="generic">Other machine</option></select></label><label>Temperature (°C)<input id="mm_temp" type="number" step="any" value="75"></label><label>Vibration (mm/s)<input id="mm_vib" type="number" step="any" value="2"></label><label>CO (ppm)<input id="mm_ppm" type="number" step="any" value="8"></label><label>Piezo RMS (mV)<input id="mm_piezo" type="number" step="any" value="200"></label>
+<div class="setup-actions"><button class="btn btn-primary" type="submit">Check readings</button><button class="btn btn-quiet" id="exampleBtn" type="button">Load an example</button><a href="monitor.html">Open Live Monitor</a></div></form>
+<p id="result" role="status"></p></section>
+<aside class="studio-panel evidence-panel"><div class="panel-heading"><div><span class="panel-eyebrow">HOW IT WORKS</span><h2>From sensors to alerts</h2><p>Every number has a source and an assumption.</p></div></div><ol class="evidence-steps"><li><span class="evidence-num">01</span><div><h3>Sensors read</h3><p>MLX90614, MPU6050 and the piezo element read the machine from outside.</p></div><span class="evidence-key">SENSE</span></li><li><span class="evidence-num">02</span><div><h3>ESP32 processes</h3><p>The microcontroller collects the readings.</p></div><span class="evidence-key">PROCESS</span></li><li><span class="evidence-num">03</span><div><h3>Detect problems</h3><p>Readings are checked against the limits.</p></div><span class="evidence-key">DETECT</span></li><li><span class="evidence-num">03</span><div><h3>Notify and act</h3><p>A health score from 1 to 100 drives the LEDs, buzzer and dashboard. Automatic shutdown is not included yet.</p></div><span class="evidence-key">ALERT</span></li></ol><div class="evidence-foot"><span>TRANSPARENT ENGINE</span><strong>Reading &gt; limit → alert</strong><small>These limits are not certified.</small></div></aside>
+</div><section class="studio-panel methodology-panel" id="methods"><div class="panel-heading"><div><span class="panel-eyebrow">06 / METHODS AND LIMITS</span><h2>Methods you can inspect</h2><p>Rule-based scoring with visible limits.</p></div></div><div class="method-grid"><div><h3>What we measure</h3><p><b>Temperature:</b> surface heat read from outside by infrared. <b>Vibration:</b> structural movement of the machine body.</p><p><b>Friction:</b> high-frequency signals picked up by the piezo disc.</p></div><div><h3>What we don't claim</h3><p>No certified safety, failure prediction or remaining-life estimate. Published model accuracies belong to their own studies, not to MM.</p><p>In theory, availability is uptime divided by uptime plus repair time.</p></div></div><div class="sources-row"><span>PRIMARY REFERENCES</span> <a href="https://archive.ics.uci.edu/dataset/601/ai4i+2020+" target="_blank" rel="noopener">UCI AI4I 2020 dataset ↗</a> <a href="https://data.nasa.gov/dataset/ims-bearings" target="_blank" rel="noopener">NASA IMS Bearings data ↗</a> <a href="https://www.kaggle.com/code/jiejiea/ai4i-2020-predictive-maintenance" target="_blank" rel="noopener">Kaggle: AI4I notebook ↗</a> <a href="https://doi.org/10.3390/app16031517" target="_blank" rel="noopener">Gödur et al., Appl. Sci. 2026: breakdowns and ML ↗</a> <a href="https://www.thomasnet.com/" target="_blank" rel="noopener">Thomasnet: industrial suppliers ↗</a> <span>Gihr, Gold &amp; Heilmann, Analysis of Machine Breakdown Models, Univ. Würzburg, Report 54, 1993</span><a href="https://www.osha.gov/data/commonstats" target="_blank" rel="noopener">OSHA: Commonly Used Statistics ↗</a> <a href="https://www.osha.gov/top10citedstandards" target="_blank" rel="noopener">OSHA: Top 10 cited standards ↗</a> <a href="https://www.iso.org/standard/89921.html" target="_blank" rel="noopener">ISO 20816-1:2026 machine vibration ↗</a></div></section></div><div class="pg-endcard"><span>MONITOR WITH EVIDENCE</span><strong>Machine Monitor<span>.</span></strong><p>Detect early. Stay safe.</p><a href="#overview">BACK TO TOP ↑</a></div><footer class="studio-footer"><span>Detect early. Stay safe.</span><span>MM</span></footer>
+</main>
+</div>
+</div>
+<div aria-hidden="true" class="cinema-menu-overlay mm-mega-menu" id="cinemaMenu" inert="">
+<div class="mm-flow-menu-top">
+<a class="mm-flow-menu-brand" href="index.html"><img alt="" height="44" src="dist/img/mm-mark.png" width="44"/><span><strong>Machine Monitor</strong><small>MACHINE SAFETY</small></span></a>
+<span class="mm-flow-menu-edition">SAFETY SYSTEM</span>
+<button aria-label="Close navigation menu" class="cinema-menu-close mm-flow-menu-close" data-menu-close="" type="button">CLOSE <span aria-hidden="true">×</span></button>
+</div>
+<div class="cinema-menu-inner mm-flow-menu-inner">
+<div class="mm-flow-menu-eyebrow"><span>MM</span><span>CHOOSE YOUR DESTINATION <span aria-hidden="true">↘</span></span></div>
+<nav aria-label="Machine Monitor">
+<a class="mm-flow-menu-link" data-flow-preview="dist/img/pump.jpg" data-flow-title="Home" href="index.html">
+<span class="mm-flow-menu-word">Home</span><span class="mm-flow-menu-link-side"><span class="mm-flow-link-sub">THE START</span><span class="mm-flow-index">01 <span aria-hidden="true">↗</span></span></span>
+</a>
+<a class="mm-flow-menu-link" data-flow-preview="dist/img/motor.jpg" data-flow-title="Sensors" href="dashboard.html#sensors">
+<span class="mm-flow-menu-word">Sensors</span><span class="mm-flow-menu-link-side"><span class="mm-flow-link-sub">MEET THE SENSORS</span><span class="mm-flow-index">02 <span aria-hidden="true">↗</span></span></span>
+</a>
+<a class="mm-flow-menu-link" data-flow-preview="dist/img/conveyor.jpg" data-flow-title="Component Atlas" href="dashboard.html#components">
+<span class="mm-flow-menu-word">Component Atlas</span><span class="mm-flow-menu-link-side"><span class="mm-flow-link-sub">THE COMPONENTS</span><span class="mm-flow-index">03 <span aria-hidden="true">↗</span></span></span>
+</a>
+<a class="mm-flow-menu-link" data-flow-preview="dist/img/cnc.jpg" data-flow-title="Machine setup" href="dashboard.html#setup">
+<span class="mm-flow-menu-word">Machine setup</span><span class="mm-flow-menu-link-side"><span class="mm-flow-link-sub">MACHINE STATUS</span><span class="mm-flow-index">04 <span aria-hidden="true">↗</span></span></span>
+</a>
+<a class="mm-flow-menu-link" data-flow-preview="dist/img/pumps.jpg" data-flow-title="Live Monitor" href="monitor.html">
+<span class="mm-flow-menu-word">Live Monitor</span><span class="mm-flow-menu-link-side"><span class="mm-flow-link-sub">MLX90614 · MPU6050</span><span class="mm-flow-index">05 <span aria-hidden="true">↗</span></span></span>
+</a>
+
+<a class="mm-flow-menu-link" data-flow-preview="dist/img/line.jpg" data-flow-title="Our Methods" href="dashboard.html#methods">
+<span class="mm-flow-menu-word">Our Methods</span><span class="mm-flow-menu-link-side"><span class="mm-flow-link-sub">HOW IT WORKS</span><span class="mm-flow-index">06 <span aria-hidden="true">↗</span></span></span>
+</a>
+</nav>
+<figure aria-hidden="true" class="mm-flow-menu-preview"><img alt="" id="mmFlowPreviewImage" src="dist/img/pump.jpg"/><figcaption>MULTI-SENSOR SAFETY SYSTEM</figcaption></figure>
+</div>
+<div class="mm-flow-menu-foot"><span>MACHINE SAFETY × IOT</span><span>Detect early. Stay safe.</span></div>
+</div>
+<script src="dist/js/mm-ui.js"></script>
+
+<script src="dist/js/mm-ga37.js"></script>
+</body>
+</html>

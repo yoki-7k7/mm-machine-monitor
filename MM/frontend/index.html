@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#0c0e12" name="theme-color"/>
+<meta content="Machine Monitor" name="description"/>
+<title>Machine Monitor (MM)</title>
+<link href="dist/img/mm-mark.png" rel="icon" type="image/png"/>
+<link href="dist/css/mm.css" rel="stylesheet"/><link href="dist/css/cinema-overrides.css" rel="stylesheet"/><link href="dist/css/theme.css" rel="stylesheet"/>
+<script defer="" src="dist/js/cinema-effects.js"></script>
+<script defer src="dist/js/home-hero-motion.js"></script>
+<script>try{if(sessionStorage.getItem('mm:flow-arrival')==='1'){document.documentElement.classList.add('mm-flow-arriving');}}catch(e){}</script>
+<link href="dist/css/mm-flow.css" rel="stylesheet"/>
+<link href="dist/css/editorial-title.css" rel="stylesheet"/>
+<script defer="" src="dist/js/flow-navigation.js"></script>
+<link href="dist/css/mm-chat.css" rel="stylesheet"/>
+<script defer src="dist/js/mm-chat-config.js"></script>
+<script defer src="dist/js/mm-chat.js"></script>
+<link href="dist/css/mm-polish.css" rel="stylesheet"/></head>
+<body class="mm-home cinema-page">
+<div aria-hidden="true" class="mm-flow-curtain" id="mmFlowCurtain"><div class="mm-flow-curtain-content"><img alt="" src="dist/img/mm-mark.png"/><span class="mm-flow-curtain-kicker">MULTI-SENSOR SAFETY SYSTEM</span><strong id="mmFlowCurtainTitle">&nbsp;</strong><span class="mm-flow-curtain-foot">DETECT EARLY. STAY SAFE.</span></div></div><script>try{var t=sessionStorage.getItem('mm:flow-title'),n=document.getElementById('mmFlowCurtainTitle');if(t&&n)n.textContent=t}catch(e){}</script>
+<div aria-hidden="true" class="cinema-scroll-progress"><span id="scrollProgressFill"></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="dp-home-nav"><a class="dp-home-brand" href="index.html"><img alt="" height="42" src="dist/img/mm-mark.png" width="42"/><strong>Machine <span>Monitor</span></strong><small>MULTI-SENSOR SAFETY SYSTEM</small></a><nav aria-label="Main"><a href="#how-it-works">THE PROBLEM</a><a href="#catalogue">SENSORS</a><a href="dashboard.html#overview">DASHBOARD</a></nav><div class="dp-nav-actions"><a class="mm-live" href="monitor.html">Live Monitor</a><a class="dp-entry-button" href="dashboard.html">OPEN DASHBOARD ↗</a><button aria-controls="cinemaMenu" aria-expanded="false" class="cinema-menu-btn" data-menu-open="" type="button">MENU <span class="menu-burger"><i></i><i></i></span></button></div></header>
+<main id="main">
+<section aria-labelledby="homeTitle" class="pg-cover dp-home-cover">
+<div aria-hidden="true" class="pg-orbit-word">MACHINE MONITOR</div>
+<div class="pg-cover-copy"><span class="pg-overline"><b class="pg-star">✳</b> MULTI-SENSOR SAFETY SYSTEM <span class="pg-line"></span> ESP32 + WEB DASHBOARD</span>
+<h1 id="homeTitle" class="mm-editorial-title"><span class="mm-title-line">Machine</span><span class="mm-title-line">Monitor</span></h1>
+<p>Many faults show up first as heat, vibration or gas. Machine Monitor watches for those signs from outside the machine, scores its health and explains what to check.</p>
+<div class="pg-cover-buttons"><a class="pg-primary-link" href="dashboard.html#overview">Explore the sensors <span>↗</span></a><a class="pg-quiet-link" href="dashboard.html#setup">Open machine setup <span>↗</span></a></div>
+<div class="pg-cover-count"><strong>04</strong><div>SENSORS IN THE SYSTEM<br/>ONE ESP32 CONTROLLER</div></div>
+</div>
+<div class="pg-cover-art mm-hero"><img alt="Servo motor" src="dist/img/servo.jpg"/></div>
+
+</section>
+<section class="pg-intro" data-reveal="" id="how-it-works"><div class="mm-impact"><small>THE SCALE OF THE PROBLEM · UNITED STATES</small><h2>Every 104 minutes, a worker dies from a work injury.</h2><div class="mm-stats"><div class="mm-stat"><strong>5,070</strong><span>fatal work injuries in 2024 (5,283 in 2023)</span></div><div class="mm-stat"><strong>3.3</strong><span>deaths per 100,000 full-time workers in 2024</span></div><div class="mm-stat"><strong>213</strong><span>deaths from being struck, caught or compressed by running powered equipment in 2024</span></div><div class="mm-stat"><strong>2.4M</strong><span>nonfatal injury and illness cases in private industry in 2025</span></div></div><p>Lockout/tagout (#5), powered industrial trucks (#6) and machine guarding (#10) were among OSHA’s most-cited standards in FY2024.</p><h3>The goals we work toward</h3><div class="mm-stats"><div class="mm-stat"><strong>SDG 3</strong><span>Good health and well-being: safer conditions for factory workers</span></div><div class="mm-stat"><strong>SDG 8</strong><span>Decent work and economic growth: target 8.8, safe working environments</span></div><div class="mm-stat"><strong>SDG 9</strong><span>Industry, innovation and infrastructure: affordable monitoring for existing machines</span></div></div><p><small>Sources: <a href="https://www.bls.gov/news.release/pdf/cfoi.pdf">BLS Census of Fatal Occupational Injuries 2024</a>, <a href="https://www.bls.gov/news.release/osh.nr0.htm">BLS injuries and illnesses 2025</a>, <a href="https://www.osha.gov/top10citedstandards">OSHA Top 10</a>. These figures cover all causes of work injury, not only machine faults.</small></p></div></section>
+<section class="dp-catalogue" id="catalogue"><div class="dp-catalogue-head" data-reveal=""><span>02 / COMPONENTS</span><h2>Meet the <em>parts.</em></h2><p>Four sensors and the microcontroller that reads them.</p></div><div class="dp-catalogue-grid">
+<a class="dp-part-tile dp-part-a" href="dashboard.html#sensors"><img alt="MLX90614 temperature sensor" loading="lazy" src="dist/img/mlx90614.png"/><div><small>01 / TEMPERATURE</small><strong>MLX90614</strong><span>Discover ↗</span></div></a>
+<a class="dp-part-tile dp-part-b" href="dashboard.html#sensors"><img alt="MPU6050 vibration sensor" loading="lazy" src="dist/img/mpu6050.png"/><div><small>02 / VIBRATION</small><strong>MPU6050</strong><span>Discover ↗</span></div></a>
+<a class="dp-part-tile dp-part-c" href="dashboard.html#controller"><img alt="Piezoelectric disc" loading="lazy" src="dist/img/piezo.png"/><div><small>03 / FRICTION</small><strong>Piezoelectric</strong><span>Discover ↗</span></div></a>
+<a class="dp-part-tile dp-part-c" href="dashboard.html#controller"><img alt="MQ-9 gas sensor" loading="lazy" src="dist/img/mq9.png"/><div><small>04 / GAS</small><strong>MQ-9</strong><span>Discover ↗</span></div></a>
+<a class="dp-part-tile dp-part-d" href="dashboard.html#controller"><img alt="ESP32 board" loading="lazy" src="dist/img/esp32.png"/><div><small>CONTROLLER</small><strong>ESP32</strong><span>Discover ↗</span></div></a>
+</div><div class="dp-catalogue-foot"><a class="pg-primary-link" href="dashboard.html#sensors">See all components <span>↗</span></a><p>Component images are illustrative.</p></div></section>
+<section class="dp-final-cta"><div><span>03 / NEXT STAGE</span><h2>Detect it<br/><em>early.</em></h2><p>Catching a fault early and stopping the machine can avoid very expensive repairs.</p><a class="pg-primary-link" href="dashboard.html#setup">Open the dashboard <span>↗</span></a></div><div class="dp-final-graphic"><span>SENSORS</span><b>→</b><span>ESP32</span><b>→</b><span>WEB ALERT</span></div></section>
+</main>
+<footer class="dp-home-footer"><a class="dp-home-brand" href="index.html"><img alt="" src="dist/img/mm-mark.png"/><strong>Machine <span>Monitor</span></strong></a><span>By Zeyad Mohammed Elsayed. Prototype concept, not a certified safety device.</span><a href="dashboard.html#methods">METHODS &amp; SOURCES ↗</a></footer>
+<div aria-hidden="true" class="cinema-menu-overlay mm-mega-menu" id="cinemaMenu" inert="">
+<div class="mm-flow-menu-top">
+<a class="mm-flow-menu-brand" href="index.html"><img alt="" height="44" src="dist/img/mm-mark.png" width="44"/><span><strong>Machine Monitor</strong><small>MACHINE SAFETY</small></span></a>
+<span class="mm-flow-menu-edition">SAFETY SYSTEM</span>
+<button aria-label="Close navigation menu" class="cinema-menu-close mm-flow-menu-close" data-menu-close="" type="button">CLOSE <span aria-hidden="true">×</span></button>
+</div>
+<div class="cinema-menu-inner mm-flow-menu-inner">
+<div class="mm-flow-menu-eyebrow"><span>MM</span><span>CHOOSE YOUR DESTINATION <span aria-hidden="true">↘</span></span></div>
+<nav aria-label="Machine Monitor">
+<a class="mm-flow-menu-link" data-flow-preview="dist/img/pump.jpg" data-flow-title="Home" href="index.html">
+<span class="mm-flow-menu-word">Home</span><span class="mm-flow-menu-link-side"><span class="mm-flow-link-sub">THE START</span><span class="mm-flow-index">01 <span aria-hidden="true">↗</span></span></span>
+</a>
+<a class="mm-flow-menu-link" data-flow-preview="dist/img/motor.jpg" data-flow-title="Sensors" href="dashboard.html#sensors">
+<span class="mm-flow-menu-word">Sensors</span><span class="mm-flow-menu-link-side"><span class="mm-flow-link-sub">MEET THE SENSORS</span><span class="mm-flow-index">02 <span aria-hidden="true">↗</span></span></span>
+</a>
+<a class="mm-flow-menu-link" data-flow-preview="dist/img/conveyor.jpg" data-flow-title="Component Atlas" href="dashboard.html#components">
+<span class="mm-flow-menu-word">Component Atlas</span><span class="mm-flow-menu-link-side"><span class="mm-flow-link-sub">THE COMPONENTS</span><span class="mm-flow-index">03 <span aria-hidden="true">↗</span></span></span>
+</a>
+<a class="mm-flow-menu-link" data-flow-preview="dist/img/cnc.jpg" data-flow-title="Machine setup" href="dashboard.html#setup">
+<span class="mm-flow-menu-word">Machine setup</span><span class="mm-flow-menu-link-side"><span class="mm-flow-link-sub">MACHINE STATUS</span><span class="mm-flow-index">04 <span aria-hidden="true">↗</span></span></span>
+</a>
+<a class="mm-flow-menu-link" data-flow-preview="dist/img/pumps.jpg" data-flow-title="Live Monitor" href="monitor.html">
+<span class="mm-flow-menu-word">Live Monitor</span><span class="mm-flow-menu-link-side"><span class="mm-flow-link-sub">MLX90614 · MPU6050</span><span class="mm-flow-index">05 <span aria-hidden="true">↗</span></span></span>
+</a>
+
+<a class="mm-flow-menu-link" data-flow-preview="dist/img/line.jpg" data-flow-title="Our Methods" href="dashboard.html#methods">
+<span class="mm-flow-menu-word">Our Methods</span><span class="mm-flow-menu-link-side"><span class="mm-flow-link-sub">HOW IT WORKS</span><span class="mm-flow-index">06 <span aria-hidden="true">↗</span></span></span>
+</a>
+</nav>
+<figure aria-hidden="true" class="mm-flow-menu-preview"><img alt="" id="mmFlowPreviewImage" src="dist/img/pump.jpg"/><figcaption>MULTI-SENSOR SAFETY SYSTEM</figcaption></figure>
+</div>
+<div class="mm-flow-menu-foot"><span>MACHINE SAFETY × IOT</span><span>Detect early. Stay safe.</span></div>
+</div>
+<script src="dist/js/mm-ui.js"></script>
+
+</body>
+</html>
